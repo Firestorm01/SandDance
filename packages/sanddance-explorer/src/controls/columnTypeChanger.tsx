@@ -100,7 +100,7 @@ function _ColumnTypeChanger(_props: Props) {
                                             columnTypes[c.name] = c.quantitative ? c.type : 'string';
                                         });
                                         state.categoricalColumns.forEach(c => {
-                                            columnTypes[c.name] = 'string';
+                                            columnTypes[c.name] = c.type === 'date' ? 'date' : 'string';
                                         });
                                         this.openConfirmation(columnTypes);
                                     }}

@@ -53,7 +53,7 @@ import {
     saveSignalValuePref,
 } from './partialInsight';
 import { themePalettes } from './themes';
-import { compareGroups, createInputSearch } from './searchGroups';
+import { compareGroups, convertDateSearch, createInputSearch } from './searchGroups';
 import { RecommenderSummary } from '@msrvida/chart-recommender';
 import { FluentUITypes } from '@msrvida/fluentui-react-cdn-typings';
 import { SandDance, Viewer, util } from '@msrvida/sanddance-react';
@@ -884,6 +884,7 @@ function _Explorer(_props: Props) {
                 this.setState({ search: createInputSearch(search) });
                 this.setSideTabId(SideTabId.Search);
             } else {
+                search = convertDateSearch(search, this.state.dataContent)[0];
                 const oldSelection = this.viewer.getSelection();
                 if (oldSelection.search) {
                     //look for matching groups and toggle them
@@ -937,7 +938,7 @@ function _Explorer(_props: Props) {
         }
 
         private doSelect(search: SandDance.searchExpression.Search) {
-            return this.viewer.select(search);
+            return this.viewer.select(convertDateSearch(search, this.state.dataContent));
         }
 
         private doDeselect() {
@@ -1286,7 +1287,9 @@ function _Explorer(_props: Props) {
                                                 }}
                                                 bingSearchDisabled={this.props.bingSearchDisabled}
                                                 onUpdateColumnTypes={columnTypes => {
-                                                    this.load(this.state.dataFile, null, { prefs: this.prefs, columnTypes });
+                                                    const { dataContent, dataFile } = this.state;
+                                                    const hasSource = dataFile.dataUrl || dataFile.rawText;
+                                                    this.load(hasSource ? dataFile : dataContent.sourceData, null, { prefs: this.prefs, columnTypes });
                                                 }}
                                             />
                                         );

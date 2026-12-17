@@ -309,8 +309,9 @@ function groupOptions(sectionName: string, columns: SandDance.types.Column[], se
 
 function getColumnOptions(props: ColumnMapBaseProps, selectedKey: string) {
     const quantitativeGroup = groupOptions(strings.selectNumeric, props.quantitativeColumns, selectedKey);
-    const categoricGroup = groupOptions(strings.selectNonNumeric, props.categoricalColumns, selectedKey);
-    return quantitativeGroup.concat(categoricGroup);
+    const dateGroup = groupOptions(strings.selectDate, props.categoricalColumns.filter(c => c.type === 'date'), selectedKey);
+    const categoricGroup = groupOptions(strings.selectNonNumeric, props.categoricalColumns.filter(c => c.type !== 'date'), selectedKey);
+    return quantitativeGroup.concat(dateGroup).concat(categoricGroup);
 }
 
 export function getTransition(state: TransitionEdits): SandDance.types.Transition {

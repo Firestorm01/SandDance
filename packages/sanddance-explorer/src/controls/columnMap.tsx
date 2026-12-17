@@ -158,9 +158,10 @@ export function getColumnMapOptions(props: ColumnMapOptionsProps) {
     }
 
     const quantitativeGroup = optionsForSpecColumn(strings.selectNumeric, props.quantitativeColumns, props.specRole.role, props.disabledColumnName, props.selectedColumnName);
-    const categoricGroup = props.specRole.excludeCategoric ? null : optionsForSpecColumn(strings.selectNonNumeric, categoricalColumns, props.specRole.role, props.disabledColumnName, props.selectedColumnName);
+    const dateGroup = props.specRole.excludeCategoric ? null : optionsForSpecColumn(strings.selectDate, categoricalColumns.filter(c => c.type === 'date'), props.specRole.role, props.disabledColumnName, props.selectedColumnName);
+    const categoricGroup = props.specRole.excludeCategoric ? null : optionsForSpecColumn(strings.selectNonNumeric, categoricalColumns.filter(c => c.type !== 'date'), props.specRole.role, props.disabledColumnName, props.selectedColumnName);
 
-    const options = referenceGroup.concat(quantitativeGroup).concat(categoricGroup).concat(directColorGroup).filter(Boolean);
+    const options = referenceGroup.concat(quantitativeGroup).concat(dateGroup).concat(categoricGroup).concat(directColorGroup).filter(Boolean);
     return options;
 }
 

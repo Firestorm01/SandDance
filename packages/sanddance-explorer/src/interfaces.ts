@@ -25,6 +25,8 @@ export interface DataContent {
   data: object[];
   columns: SandDance.types.Column[];
   snapshots?: Snapshot[];
+  /** The data before conversion, when it was loaded from an array. */
+  sourceData?: object[];
 }
 
 export type DataExportType = DataFileType | 'html';

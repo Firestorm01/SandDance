@@ -243,6 +243,7 @@ export const strings = {
     selectNone: '-- なし --',
     selectNumeric: '数値',
     selectNonNumeric: 'カテゴリカル',
+    selectDate: '日付',
     selectDirectColor: '直接色',
     selectReference: '列マッピング',
     tooltipSearch: (column, value) => `'${column}'で"${value}"を検索するにはクリックしてください`,
