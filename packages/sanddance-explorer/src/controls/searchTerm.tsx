@@ -169,6 +169,7 @@ export function SearchTerm(props: Props) {
                 componentRef={props.dropdownRef}
                 collapseLabel={props.collapseLabels}
                 className="search-field"
+                filterable={true}
                 label={strings.labelSearchColumn}
                 options={[
                     {

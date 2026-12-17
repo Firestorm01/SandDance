@@ -4,6 +4,9 @@
 */
 
 import { base } from '../base';
+import { strings } from '../language';
+import { createTextFilter, minFilterableItems } from '../textFilter';
+import { TextField } from './textfield';
 import { SandDance } from '@msrvida/sanddance-react';
 
 export interface Props {
@@ -13,9 +16,23 @@ export interface Props {
 }
 
 export function ToggleColumns(props: Props) {
+    const [filter, setFilter] = base.react.useState('');
+    const matches = createTextFilter(filter);
+    const columns = props.allColumns.filter(c => matches(c.name));
     return (
         <div>
-            {props.allColumns.map((c, i) => (
+            {props.allColumns.length >= minFilterableItems && (
+                <TextField
+                    ariaLabel={strings.labelFilterColumns}
+                    autoComplete="off"
+                    iconProps={{ iconName: 'Search' }}
+                    placeholder={strings.labelFilterColumns}
+                    styles={{ root: { marginBottom: 12 } }}
+                    value={filter}
+                    onChange={(e, value) => setFilter(value || '')}
+                />
+            )}
+            {columns.map(c => (
                 <div key={c.name}>
                     <label>
                         <base.fluentUI.Toggle
@@ -27,6 +44,9 @@ export function ToggleColumns(props: Props) {
                     </label>
                 </div>
             ))}
+            <div role="status">
+                {filter && columns.length === 0 && strings.labelFilterNoMatches}
+            </div>
         </div>
     );
 }

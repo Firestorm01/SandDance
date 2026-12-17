@@ -93,6 +93,7 @@ export function Palette(props: Props) {
                 collapseLabel={props.collapseLabel}
                 disabled={props.disabled}
                 dropdownWidth={400}
+                filterable={true}
                 label={strings.labelColorScheme}
                 onRenderOption={(option: ISchemeOption): JSX.Element => {
                     if (option.itemType === base.fluentUI.DropdownMenuItemType.Header) {

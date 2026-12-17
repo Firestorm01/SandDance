@@ -195,6 +195,7 @@ function _TransitionEditor(_props: Props) {
                                     return (
                                         <Dropdown
                                             collapseLabel={props.compactUI}
+                                            filterable={true}
                                             label={strings.labelTransitionStaggerByColumn}
                                             options={getColumnOptions(props, props.transitionColumn.name)}
                                             onChange={(e, o) => {

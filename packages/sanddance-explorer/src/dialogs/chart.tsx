@@ -151,6 +151,7 @@ function _Chart(_props: Props) {
                                         suffix = (
                                             <Dropdown
                                                 disabled={!props.insightColumns.facet}
+                                                filterable={true}
                                                 collapseLabel={props.collapseLabels}
                                                 label={strings.labelFacetLayout}
                                                 calloutProps={{ style: { minWidth: '18em' } }}

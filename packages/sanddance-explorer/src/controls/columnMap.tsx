@@ -213,6 +213,7 @@ export function ColumnMap(props: Props) {
                     componentRef={props.componentRef}
                     collapseLabel={props.collapseLabel}
                     disabled={props.disabled}
+                    filterable={true}
                     label={label}
                     options={options}
                     onChange={(e, o) =>
