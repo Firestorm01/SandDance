@@ -3,6 +3,8 @@
 * Licensed under the MIT License.
 */
 
+import { SandDance } from '@msrvida/sanddance-react';
+
 export const strings = {
     appName: 'SandDance',
     bingsearch: 'Bing',
@@ -267,4 +269,50 @@ export const strings = {
         { prefix: '*', label: 'オプション' },
     ],
     percentValueFormat: (value: number) => `${value}%`,
+};
+
+/**
+ * Text which is displayed by the SandDance viewer, including the names of chart options.
+ */
+export const viewerLanguage: SandDance.types.Language = {
+    headers: {
+        chart: strings.labelChart,
+        details: '詳細',
+        legend: '凡例',
+        selection: '選択とフィルター',
+    },
+    bing: strings.bingsearch,
+    newColorMap: strings.buttonColorSchemeRemap,
+    oldColorMap: strings.buttonColorSchemeKeep,
+    deselect: strings.buttonDeselect,
+    exclude: strings.buttonExclude,
+    isolate: strings.buttonIsolate,
+    legendOther: 'その他',
+    nextDetail: '>',
+    previousDetail: '<',
+    reset: strings.buttonReset,
+    colorBinCount: '色のビン数',
+    colorReverse: '色を反転',
+    count: 'カウント',
+    percent: 'パーセンテージ',
+    sum: '合計',
+    scatterPointScale: 'ポイントの大きさ',
+    FacetMaxBins: 'ファセットの最大ビン数',
+    FacetVMaxBins: 'クロスファセットの最大ビン数',
+    XMaxBins: 'X軸の最大ビン数',
+    YMaxBins: 'Y軸の最大ビン数',
+    XGridSize: 'X方向のグリッドサイズ',
+    YGridSize: 'Y方向のグリッドサイズ',
+    InnerPaddingSize: '内側の余白',
+    OuterPaddingSize: '外側の余白',
+    treeMapMethod: 'ツリーマップのレイアウト',
+    facetColumns: 'ファセットの列数',
+    facetRows: 'ファセットの行数',
+    markOpacitySignal: 'マークの不透明度',
+    textScaleSignal: '文字の大きさ',
+    xAxisTextAngleSignal: 'X軸の文字の角度',
+    yAxisTextAngleSignal: 'Y軸の文字の角度',
+    zGrounded: 'Z軸の底面から伸ばす',
+    zScaleProportion: 'Y軸に対するZ軸の比率',
+    selectionCount: count => `${count}件を選択中`,
 };

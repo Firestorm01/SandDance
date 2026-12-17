@@ -5,6 +5,7 @@
 
 import { getColorSettingsFromThemePalette, themePalettes } from './themes';
 import { SideTabId, ViewerOptions } from './interfaces';
+import { viewerLanguage } from './language';
 import { SandDance } from '@msrvida/sanddance-react';
 import { Props, State } from './explorer';
 import { DataScopeId, resetSelectedItemIndex } from './controls/dataScope';
@@ -14,6 +15,7 @@ export const fontFamily = 'Segoe UI, sans-serif';
 export const defaultViewerOptions: Partial<ViewerOptions> = {
     colors: getColorSettingsFromThemePalette(themePalettes['']),
     fontFamily,
+    language: viewerLanguage,
 };
 
 export const snapshotThumbWidth = 300;

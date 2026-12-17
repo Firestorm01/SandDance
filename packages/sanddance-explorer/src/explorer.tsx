@@ -157,7 +157,11 @@ function _Explorer(_props: Props) {
             this.imageHolder = { img: null, backgroundImageColumnBounds: [], showBackgroundImage: false };
             this.snapshotThumbWidth = snapshotThumbWidth;
             this.discardColorContextUpdates = true;
-            this.updateViewerOptions({ ...SandDance.VegaMorphCharts.util.clone(SandDance.Viewer.defaultViewerOptions), ...props.viewerOptions });
+            this.updateViewerOptions({
+                ...SandDance.VegaMorphCharts.util.clone(SandDance.Viewer.defaultViewerOptions),
+                language: defaultViewerOptions.language,
+                ...props.viewerOptions,
+            });
         }
 
         public finalize() {
