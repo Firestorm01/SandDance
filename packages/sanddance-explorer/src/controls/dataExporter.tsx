@@ -95,7 +95,7 @@ function _DataExportPicker(_props: Props) {
                 }
                 case 'html': {
                     const csv = convertToDelimited(JSON.parse(json), ',');
-                    const html = embedHtml(`${strings.appName} - ${escape(displayName)}`, embedScript(csv, displayName));
+                    const html = embedHtml(`${strings.appName} - ${escapeHtml(displayName)}`, embedScript(csv, displayName));
                     final(html);
                 }
             }
@@ -222,17 +222,26 @@ function columnReplacer(name: string, value: any) {
     return value === null ? '' : value;
 }
 
+function escapeHtml(text: string) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/\r/g, '&#13;'); //an HTML parser converts a literal carriage return to a line feed
+}
+
 function embedScript(csv: string, displayName: string, snapshots?: Snapshot[]) {
     const dataFile: DataFile = { type: 'csv', displayName, snapshots };
-    return `<pre id='csv-data' style='display:none'>${csv}</pre>
-    <script>SandDanceEmbed.load(Object.assign({rawText: document.getElementById('csv-data').innerText}, ${JSON.stringify(dataFile)}))</script>`;
+    //prevent text in the data from closing the script element
+    const json = JSON.stringify(dataFile).replace(/</g, '\\u003c');
+    return `<pre id='csv-data' style='display:none'>${escapeHtml(csv)}</pre>
+    <script>SandDanceEmbed.load(Object.assign({rawText: document.getElementById('csv-data').innerText}, ${json}))</script>`;
 }
 
 export function getEmbedHTML(data: object[], displayName: string, snapshots?: Snapshot[]) {
     const json = JSON.stringify(data, columnReplacer);
     const csv = convertToDelimited(JSON.parse(json), ',');
     const html = embedHtml(
-        `${strings.appName} - ${escape(displayName)}`,
+        `${strings.appName} - ${escapeHtml(displayName)}`,
         embedScript(csv, displayName, snapshots),
     );
     return html;

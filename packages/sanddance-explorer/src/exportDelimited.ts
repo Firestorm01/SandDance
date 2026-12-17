@@ -3,24 +3,24 @@
 * Licensed under the MIT License.
 */
 
-export function convertToDelimited(data: object[], delimiter?: string) {
-    const fields = Object.keys(data[0]);
-    const file = data.map(row => {
-        return fields.map(fieldName => {
-            const value: any = row[fieldName];
-            if (typeof value === 'number') {
-                return value;
-            }
-            if (typeof value === 'string') {
-                if (value.indexOf(delimiter) >= 0) {
-                    return `"${value.replace(/"/g, '""')}"`;
-                } else {
-                    return value;
-                }
-            }
-            return '';
-        }).join(delimiter);
-    });
-    file.unshift(fields.join(delimiter));
-    return (file.join('\n'));
+function toText(value: any) {
+    if (value === null || value === undefined) {
+        return '';
+    }
+    return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
+export function convertToDelimited(data: object[], delimiter: string) {
+    const quote = (value: any) => {
+        const text = toText(value);
+        const needsQuotes = [delimiter, '"', '\n', '\r'].some(s => text.indexOf(s) >= 0);
+        return needsQuotes ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    //rows do not necessarily have the same fields
+    const fieldSet = new Set<string>();
+    data.forEach(row => Object.keys(row).forEach(fieldName => fieldSet.add(fieldName)));
+    const fields = Array.from(fieldSet);
+    const lines = data.map(row => fields.map(fieldName => quote(row[fieldName])).join(delimiter));
+    lines.unshift(fields.map(quote).join(delimiter));
+    return lines.join('\n');
 }
