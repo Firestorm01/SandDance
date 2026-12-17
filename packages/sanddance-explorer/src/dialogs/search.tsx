@@ -139,15 +139,13 @@ function _Search(_props: Props) {
 
         validateAndSearch() {
             const groups: InputSearchExpressionGroup[] = [...this.state.groups];
-            groups.forEach(group => {
-                group.expressions.forEach(validateExpression);
-                const errors = group.expressions.reduce((p, c) => p || c.errorMessage, '');
-                if (errors) {
-                    this.setState({ groups });
-                } else {
-                    this.props.onSelect(this.state.groups);
-                }
-            });
+            groups.forEach(group => group.expressions.forEach(validateExpression));
+            const hasErrors = groups.some(group => group.expressions.some(ex => !!ex.errorMessage));
+            if (hasErrors) {
+                this.setState({ groups });
+            } else {
+                this.props.onSelect(groups);
+            }
         }
 
         newGroup(key: number, clause: SearchExpressionClause) {
