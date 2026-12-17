@@ -7,6 +7,8 @@ import { base } from '../base';
 import { Dialog } from './dialog';
 import { SandDance } from '@msrvida/sanddance-react';
 import { strings } from '../language';
+import { createTextFilter, minFilterableItems } from '../textFilter';
+import { TextField } from './textfield';
 import { IconButton } from './iconButton';
 import { FluentUITypes } from '@msrvida/fluentui-react-cdn-typings';
 
@@ -21,6 +23,7 @@ export interface Props {
 export interface State {
     dialogHidden: boolean;
     confirmationHidden: boolean;
+    filter: string;
     quantitativeColumns: SandDance.types.Column[];
     categoricalColumns: SandDance.types.Column[];
     columnTypes: SandDance.types.ColumnTypeMap;
@@ -39,6 +42,7 @@ function _ColumnTypeChanger(_props: Props) {
             return {
                 dialogHidden: true,
                 confirmationHidden: true,
+                filter: '',
                 quantitativeColumns: props.initialQuantitativeColumns.map(c => SandDance.VegaMorphCharts.util.clone(c)),
                 categoricalColumns: props.initialCategoricalColumns.map(c => SandDance.VegaMorphCharts.util.clone(c)),
                 columnTypes: null,
@@ -58,6 +62,10 @@ function _ColumnTypeChanger(_props: Props) {
             const hasChanges = props.initialQuantitativeColumns.some((c, i) => {
                 return c.quantitative !== state.quantitativeColumns[i].quantitative;
             });
+            const filterable = state.quantitativeColumns.length + state.categoricalColumns.length >= minFilterableItems;
+            const matches = createTextFilter(state.filter);
+            const quantitativeColumns = state.quantitativeColumns.filter(c => matches(c.name));
+            const categoricalColumns = state.categoricalColumns.filter(c => matches(c.name));
             return (
                 <div>
                     <base.fluentUI.DefaultButton
@@ -102,8 +110,23 @@ function _ColumnTypeChanger(_props: Props) {
                             ),
                         ]}
                     >
-                        <div className='sanddance-columnTypes'>
-                            {state.quantitativeColumns.length > 0 && (
+                        {filterable && (
+                            <TextField
+                                ariaLabel={strings.labelFilterColumns}
+                                autoComplete="off"
+                                iconProps={{ iconName: 'Search' }}
+                                placeholder={strings.labelFilterColumns}
+                                styles={{ root: { marginBottom: 12 } }}
+                                value={state.filter}
+                                onChange={(e, value) => this.setState({ filter: value || '' })}
+                            />
+                        )}
+                        <div
+                            className='sanddance-columnTypes'
+                            //keep the dialog from resizing while filtering, this is the same as its max-height
+                            style={filterable ? { height: '20em' } : undefined}
+                        >
+                            {quantitativeColumns.length > 0 && (
                                 <div>
                                     <h3>{strings.selectNumeric}</h3>
                                     <table>
@@ -118,9 +141,9 @@ function _ColumnTypeChanger(_props: Props) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {state.quantitativeColumns.map((c, i) => (
+                                            {quantitativeColumns.map(c => (
                                                 <tr
-                                                    key={i}
+                                                    key={c.name}
                                                     className={c.quantitative ? '' : 'changed'}
                                                 >
                                                     <td>
@@ -154,7 +177,7 @@ function _ColumnTypeChanger(_props: Props) {
                                     </table>
                                 </div>
                             )}
-                            {state.categoricalColumns.length > 0 && (
+                            {categoricalColumns.length > 0 && (
                                 <div>
                                     <h3>{strings.selectNonNumeric}</h3>
                                     <table>
@@ -168,8 +191,8 @@ function _ColumnTypeChanger(_props: Props) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {state.categoricalColumns.map((c, i) => (
-                                                <tr key={i}>
+                                            {categoricalColumns.map(c => (
+                                                <tr key={c.name}>
                                                     <td>{c.name}</td>
                                                     <td>{c.type}</td>
                                                     <td>{c.stats.distinctValueCount}</td>
@@ -181,6 +204,9 @@ function _ColumnTypeChanger(_props: Props) {
                                     </table>
                                 </div>
                             )}
+                            <div role="status">
+                                {state.filter && quantitativeColumns.length + categoricalColumns.length === 0 && strings.labelFilterNoMatches}
+                            </div>
                         </div>
                     </Dialog>
                     <Dialog
